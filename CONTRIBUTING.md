@@ -13,8 +13,9 @@ You can also look at issues that aren't reproducible and try to write instructio
 ## Improving texts and translating
 
 Another easy way to help is to go through the texts (this one, store listings or the ones in the app) and fix grammar, punctuation, or other mistakes.
+The easiest way to do this is [weblate](https://hosted.weblate.org/engage/blood-pressure-monitor-fl/).
 
-The [Weblate](https://hosted.weblate.org/engage/blood-pressure-monitor-fl/) contributions are currently broken. If you are interested in fixing them, please reach out. For now, you can just open a Pull Request files in `/app/lib/l10n` or submit them through some other channel like E-Mail.
+[![Translation status](https://hosted.weblate.org/widgets/blood-pressure-monitor-fl/-/multi-auto.svg)](https://hosted.weblate.org/engage/blood-pressure-monitor-fl/)
 
 ## Coding
 
