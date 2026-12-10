@@ -1,11 +1,17 @@
-<p><i>blood pressure monitor</i> is a reliable blood pressure measurement tracker and analyzer. It has the ambition to allow saving measurements faster than anywhere else and make sharing data with you doctor effortless. It works out of the box but can also be configured for individual use cases.</p>
+<p>A <i>blood pressure monitor</i> egy megbízható vérnyomásmérő és -elemző eszköz. Célja, hogy a méréseket bárhol, gyorsan el lehessen menteni, és az adatokat zökkenőmentesen meg lehessen osztani az orvosával. Az eszköz azonnal használható, de egyedi igényekhez is beállítható. </p>
 
-Features:
-- 📏 <b>Reliable</b> measurement storing
-- 🚀 Fast input through <b>user-friendly</b> dialogs on launch and automatic form navigation
-- 📊 <b>Beautiful</b> analytics provide insights on trends, distribution, differences over the day and much more
-- 📂 Versatile <b>export and import</b> (CSV, PDF, SQLite) with granular control
-- ⚙️ High configurability
-- 🔗 BLE GATT input through bluetooth devices
-- Ad free without disturbances
-- Well-documented, <b>open-source</b> code
+Jellemzők:
+- 📏 <b>Megbízható</b> mérési adatok tárolása
+- 🚀 Gyors adatbevitel az indításkor megjelenő <b>felhasználóbarát</b> párbeszédablakok és az automatikus űrlapnavigáció segítségével
+- 📊 <b>Szép</b> elemzések, amelyek betekintést nyújtanak a trendekbe, az eloszlásba, a nap folyamán tapasztalható eltérésekbe és még sok másba
+- 📂 Sokoldalú <b>export és import</b> (CSV, PDF, SQLite) részletes beállítási lehetőségekkel
+- ⚙️ Magas fokú konfigurálhatóság
+- 🔗 BLE GATT-adatbevitel Bluetooth-eszközökön keresztül
+- Reklámmentes, regisztráció menteshasználat
+- Jól dokumentált, <b>nyílt forráskódú</b> kód
+- Támogatás egyéb kapcsolódó mérési adatok – például testsúly vagy gyógyszeradagok – rögzítéséhez.
+- Opcionálisan szinkronizálható más alkalmazásokkal a Health-Connect segítségével.
+
+A mérési adatok manuálisan vagy automatikusan is rögzíthetők, amennyiben rendelkezik olyan eszközzel, amely támogatja a Bluetooth Low Energy (BLE) GATT protokollt. Konkrét eszközt nem ajánlunk, kérjük, tájékozódjon saját maga.
+
+Ez az alkalmazás <b>nem</b> orvosi eszköz. Nem <b>méri</b> a vérnyomását, és nem nyújt orvosi tanácsot. Ehhez forduljon orvosához. Ez az alkalmazás csupán egy eszköz, amely segítségével gyorsan, egyszerűen és biztonságosan rögzítheti a méréseket.
