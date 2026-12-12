@@ -2,7 +2,7 @@
 ///
 /// This package provides a safe abstraction over the underlying databases and
 /// is constructed in a way that allows to add new measurement types without
-/// problems. It follows higher standards regarding backwards compatability and
+/// problems. It follows higher standards regarding backwards compatibility and
 /// code quality than the rest of the project to prevent data loss.
 ///
 /// All data managed by this package is present in [SI-Units](https://en.wikipedia.org/wiki/SI_units)
