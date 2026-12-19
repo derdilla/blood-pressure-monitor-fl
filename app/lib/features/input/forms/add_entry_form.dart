@@ -9,6 +9,7 @@ import 'package:blood_pressure_app/features/input/forms/note_form.dart';
 import 'package:blood_pressure_app/features/input/forms/weight_form.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/logging.dart';
+import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/med_cache.dart';
 import 'package:blood_pressure_app/model/storage/storage.dart';
@@ -221,6 +222,7 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
       _weightForm.currentState?.fillForm(null);
       _intakeForm.currentState?.fillForm(null);
     } else {
+      final settings = context.read<Settings>();
       _timeForm.currentState?.fillForm(value.time);
       if (value.note != null) {
         final c = value.note?.color == null ? null : Color(value.note!.color!);
@@ -228,8 +230,8 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
       }
       if (value.record != null) {
         _bpForm.currentState?.fillForm((
-          sys: value.record?.sys?.mmHg,
-          dia: value.record?.dia?.mmHg,
+          sys: value.record?.sys?.inUnit(settings.preferredPressureUnit).round(),
+          dia: value.record?.dia?.inUnit(settings.preferredPressureUnit).round(),
           pul: value.record?.pul,
         ));
       }
@@ -298,8 +300,8 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
             (Icon(Icons.monitor_heart_outlined), BloodPressureForm(
               key: _bpForm,
               initialValue: (
-                sys: widget.initialValue?.record?.sys?.mmHg,
-                dia: widget.initialValue?.record?.dia?.mmHg,
+                sys: widget.initialValue?.record?.sys?.inUnit(settings.preferredPressureUnit).round(),
+                dia: widget.initialValue?.record?.dia?.inUnit(settings.preferredPressureUnit).round(),
                 pul: widget.initialValue?.record?.pul,
               ),
             )),

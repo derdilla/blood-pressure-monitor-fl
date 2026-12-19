@@ -159,7 +159,7 @@ class BloodPressureFormState extends FormStateBase<({int? sys, int? dia, int? pu
           labelText: AppLocalizations.of(context)!.diaLong,
           controller: _diaController,
           focusNode: _diaFocusNode,
-          lowerLimit: Pressure.mmHg(50).inUnit(context.watch<Settings>().preferredPressureUnit),
+          lowerLimit: Pressure.mmHg(40).inUnit(context.watch<Settings>().preferredPressureUnit),
           upperLimit: Pressure.mmHg(150).inUnit(context.watch<Settings>().preferredPressureUnit),
           validator: (value) {
             if (context.read<Settings>().validateInputs
