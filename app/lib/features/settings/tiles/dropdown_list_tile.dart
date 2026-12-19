@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [ListTile] that allows choosing from a dropdown.
 class DropDownListTile<T> extends StatefulWidget {

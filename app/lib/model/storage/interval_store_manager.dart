@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:blood_pressure_app/model/storage/types/interval_storage_setting.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_annotation/settings_annotation.dart';
 
 part 'interval_store_manager.store.dart';

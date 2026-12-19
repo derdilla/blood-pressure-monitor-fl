@@ -2,8 +2,8 @@ import 'package:blood_pressure_app/features/statistics/value_distribution.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
-import 'package:flutter/material.dart';
 import 'package:health_data_store/health_data_store.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// Viewer for [ValueDistribution]s from [BloodPressureRecord]s.

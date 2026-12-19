@@ -8,8 +8,8 @@ import 'package:blood_pressure_app/features/export_import/model/csv_record_parsi
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/storage/export_columns_store.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A preview that allows customizing columns used for csv data import.
 ///

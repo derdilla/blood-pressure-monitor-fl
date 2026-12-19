@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:blood_pressure_app/features/settings/time_formats_reference_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Screen to show long markdown text.

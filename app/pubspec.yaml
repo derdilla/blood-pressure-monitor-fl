@@ -18,6 +18,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  material_ui: any
+  cupertino_ui: any
   flutter_markdown_plus: ^1.0.12
   function_tree: ^0.9.1
   provider: ^6.1.5+1
@@ -57,6 +59,7 @@ dev_dependencies:
   settings_builder:
     path: ../settings_builder
 
+  test: any
 flutter:
   uses-material-design: true
   generate: true

@@ -5,8 +5,8 @@ import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/blood_pressure_analyzer.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:health_data_store/health_data_store.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// A graph that displays the averages blood pressure values across by time in

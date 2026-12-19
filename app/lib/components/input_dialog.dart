@@ -1,6 +1,6 @@
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Alert dialog for prompting single value input from the user.
 class InputDialog extends StatefulWidget {

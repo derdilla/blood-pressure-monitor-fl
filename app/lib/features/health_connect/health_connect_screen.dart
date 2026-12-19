@@ -7,10 +7,10 @@ import 'package:blood_pressure_app/features/health_connect/weight_sync_model.dar
 import 'package:blood_pressure_app/features/settings/tiles/titled_column.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/storage/health_connect_settings.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:health/health.dart';
 import 'package:health_data_store/health_data_store.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HealthConnectScreen extends StatefulWidget {
   const HealthConnectScreen({super.key});
