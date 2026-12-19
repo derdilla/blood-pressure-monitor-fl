@@ -7,6 +7,7 @@ import 'package:blood_pressure_app/features/input/forms/note_form.dart';
 import 'package:blood_pressure_app/features/input/forms/weight_form.dart';
 import 'package:blood_pressure_app/features/old_bluetooth/bluetooth_input.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
+import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
 import 'package:flutter/material.dart';
@@ -514,6 +515,23 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
 
     expect(find.descendant(of: _focusedTextField(), matching: find.text(localizations.diaLong)), findsOneWidget);
+  });
+
+  testWidgets('prefills kpa correctly', (tester) async {
+    final key = GlobalKey<AddEntryFormState>();
+    final settings = Settings(preferredPressureUnit: PressureUnit.kPa);
+    await tester.pumpWidget(appBase(AddEntryForm(key: key), settings: settings));
+    expect(find.text('11'), findsNothing);
+
+    final time = DateTime.now();
+    key.currentState!.fillForm(CombinedEntry(
+      time: time,
+      record: BloodPressureRecord(time: time, sys: Pressure.kPa(11),
+       dia: Pressure.kPa(8), pul: 80),
+    ));
+    await tester.pump();
+    expect(find.text('11'), findsOneWidget);
+    expect(key.currentState!.save()!.sys!.kPa, 11);
   });
 }
 
