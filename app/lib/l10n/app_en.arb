@@ -218,6 +218,7 @@
   "errTimeAfterNow": "The selected time is in the future. You can turn off this validation in the settings.",
   "language": "Language",
   "custom": "Custom",
+  "bigMeasurementText": "Bigger measurement list text",
   "drawRegressionLines": "Draw trend lines",
   "drawRegressionLinesDesc": "Draws regression lines in graph. Only useful for large intervalls.",
   "pdfDocumentTitle": "Blood pressure values from {start} until {end}",
