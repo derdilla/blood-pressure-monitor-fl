@@ -1,6 +1,7 @@
 /fastlane/metadata/android/en-US/images/phoneScreenshots/resizeAll.sh
 **/failures/*.png
 /app/android/build/**
+/app/android/.kotlin/**
 
 # IntelliJ related
 *.iml
