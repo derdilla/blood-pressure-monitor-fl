@@ -43,7 +43,10 @@ class MeasurementListRow extends StatelessWidget {
 
     return ExpansionTile(
       // Leading color possible
-      title: _buildRow(formatter),
+      title: DefaultTextStyle(
+        style: Theme.of(context).textTheme.titleLarge ?? TextStyle(),
+        child: _buildRow(formatter),
+        ),
       childrenPadding: const EdgeInsets.only(bottom: 10),
       backgroundColor: color?.withAlpha(30),
       collapsedShape: color == null ? null : Border(
