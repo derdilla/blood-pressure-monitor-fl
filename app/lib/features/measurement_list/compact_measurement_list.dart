@@ -137,7 +137,9 @@ class _CompactMeasurementListState extends State<CompactMeasurementList> {
 
   @override
   Widget build(BuildContext context) {
-    formatter = DateFormat(context.select<Settings, String>((s) => s.dateFormatString));
+    final textTheme = Theme.of(context).textTheme;
+    final settings = context.watch<Settings>();
+    formatter = DateFormat(settings.dateFormatString);
     if (MediaQuery.of(context).size.width < 1000) {
       _tableElementsSizes = [33, 9, 9, 9, 30];
       _sideFlex = 1;
@@ -164,7 +166,10 @@ class _CompactMeasurementListState extends State<CompactMeasurementList> {
                 itemCount: widget.data.length,
                 shrinkWrap: true,
                 padding: const EdgeInsets.all(2),
-                itemBuilder: _itemBuilder,
+                itemBuilder: (context, index) => DefaultTextStyle(
+                  style: (settings.bigText ? textTheme.titleLarge : textTheme.titleMedium) ?? TextStyle(),
+                  child: _itemBuilder(context, index),
+                ),
               );
             },
           ),

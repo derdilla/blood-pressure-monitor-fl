@@ -107,6 +107,14 @@ class StyleScreen extends StatelessWidget {
               settings.bottomAppBars = value;
             },
           ),
+          SwitchListTile(
+            title: Text(localizations.bigMeasurementText),
+            secondary: const Icon(Icons.text_fields),
+            value: settings.bigText,
+            onChanged: (value) {
+              settings.bigText = value;
+            },
+          ),
         ],
       ),
     );

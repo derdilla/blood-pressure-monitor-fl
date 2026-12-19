@@ -153,4 +153,7 @@ class _SettingsSpec extends ChangeNotifier {
 
   /// Days after which to interrupt line graphs. Disabled when zero
   final interruptGraphAfterNDays = Setting<int>(initialValue: 10);
+  
+  /// Whether the measurement list entry text should be bigger.
+  final bigText = Setting<bool>(initialValue: true);
 }
