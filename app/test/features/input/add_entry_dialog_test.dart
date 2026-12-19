@@ -1,6 +1,7 @@
 import 'package:blood_pressure_app/features/input/add_entry_dialog.dart';
 import 'package:blood_pressure_app/features/settings/tiles/color_picker_list_tile.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
+import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -80,7 +81,6 @@ void main() {
 
     expect(find.byType(AddEntryDialog), findsOneWidget);
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsNothing);
     expect(find.text(localizations.errDiaGtSys), findsNothing);
 
@@ -91,7 +91,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddEntryDialog), findsOneWidget);
     expect(find.text(localizations.errNaN), findsOneWidget);
-    expect(find.text(localizations.errLt30), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsNothing);
     expect(find.text(localizations.errDiaGtSys), findsNothing);
 
@@ -100,8 +99,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddEntryDialog), findsOneWidget);
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsOneWidget);
-    expect(find.text(localizations.errUnrealistic), findsNothing);
+    expect(find.text(localizations.errUnrealistic), findsOneWidget);
     expect(find.text(localizations.errDiaGtSys), findsNothing);
 
     await tester.enterText(find.ancestor(of: find.text('Pulse').first, matching: find.byType(TextField)), '60');
@@ -110,7 +108,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddEntryDialog), findsOneWidget);
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsOneWidget);
     expect(find.text(localizations.errDiaGtSys), findsNothing);
 
@@ -120,7 +117,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddEntryDialog), findsOneWidget);
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsNothing);
     expect(find.text(localizations.errDiaGtSys), findsOneWidget);
 
@@ -131,7 +127,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddEntryDialog), findsNothing);
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsNothing);
+    expect(find.text(localizations.errUnrealistic), findsNothing);
+    expect(find.text(localizations.errDiaGtSys), findsNothing);
+  });
+  testWidgets('validates kpa correctly', (tester) async {
+    await loadDialog(tester, (context) => showAddEntryDialog(context),
+      settings: Settings(preferredPressureUnit: PressureUnit.kPa));
+    final localizations = await AppLocalizations.delegate.load(const Locale('en'));
+
+    expect(find.byType(DropdownButton<Medicine?>), findsNothing, reason: 'No medication in settings.');
+
+    expect(find.byType(AddEntryDialog), findsOneWidget);
+    expect(find.text(localizations.errNaN), findsNothing);
+    expect(find.text(localizations.errUnrealistic), findsNothing);
+    expect(find.text(localizations.errDiaGtSys), findsNothing);
+
+    await tester.enterText(find.ancestor(of: find.text('Systolic').first, matching: find.byType(TextField)), '11');
+    await tester.enterText(find.ancestor(of: find.text('Diastolic').first, matching: find.byType(TextField)), '3');
+    await tester.enterText(find.ancestor(of: find.text('Pulse').first, matching: find.byType(TextField)), '60');
+
+    await tester.tap(find.text('SAVE'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AddEntryDialog), findsOneWidget);
+    expect(find.text(localizations.errNaN), findsNothing);
+    expect(find.text(localizations.errUnrealistic), findsOneWidget);
+    expect(find.text(localizations.errDiaGtSys), findsNothing);
+
+    await tester.enterText(find.ancestor(of: find.text('Diastolic').first, matching: find.byType(TextField)), '8');
+    await tester.tap(find.text('SAVE'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AddEntryDialog), findsNothing);
+    expect(find.text(localizations.errNaN), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsNothing);
     expect(find.text(localizations.errDiaGtSys), findsNothing);
   });

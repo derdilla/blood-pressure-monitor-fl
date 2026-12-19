@@ -38,22 +38,19 @@ void main() {
     expect(find.text('..,..'), findsNothing);
 
     expect(find.text(localizations.errNaN), findsNothing);
-    expect(find.text(localizations.errLt30), findsNothing);
 
     await tester.enterText(find.byType(TextField).first, '13');
     await tester.pump();
     expect(key.currentState!.validate(), isFalse);
     await tester.pumpAndSettle();
 
-    expect(find.text(localizations.errLt30), findsOneWidget);
-    expect(find.text(localizations.errUnrealistic), findsNothing);
+    expect(find.text(localizations.errUnrealistic), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, '500');
     await tester.pump();
     expect(key.currentState!.validate(), isFalse);
     await tester.pumpAndSettle();
 
-    expect(find.text(localizations.errLt30), findsNothing);
     expect(find.text(localizations.errUnrealistic), findsOneWidget);
 
     await tester.enterText(find.ancestor(of: find.text(localizations.sysLong), matching: find.byType(TextField)), '123');
