@@ -28,6 +28,7 @@ class MeasurementListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
     final settings = context.watch<Settings>();
     final formatter = DateFormat(settings.dateFormatString);
     final intake = data.intake;
@@ -43,7 +44,10 @@ class MeasurementListRow extends StatelessWidget {
 
     return ExpansionTile(
       // Leading color possible
-      title: _buildRow(formatter),
+      title: DefaultTextStyle(
+        style: (settings.bigText ? textTheme.titleLarge : textTheme.titleMedium) ?? TextStyle(),
+        child: _buildRow(formatter),
+      ),
       childrenPadding: const EdgeInsets.only(bottom: 10),
       backgroundColor: color?.withAlpha(30),
       collapsedShape: color == null ? null : Border(
