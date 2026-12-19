@@ -1,8 +1,10 @@
 import 'package:blood_pressure_app/features/input/forms/form_base.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
+import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:health_data_store/health_data_store.dart';
 import 'package:provider/provider.dart';
 
 /// Form to enter freeform text and select color.
@@ -102,6 +104,8 @@ class BloodPressureFormState extends FormStateBase<({int? sys, int? dia, int? pu
     FocusNode? focusNode,
     TextEditingController? controller,
     String? Function(String?)? validator,
+    required double lowerLimit,
+    required double upperLimit,
   }) => Expanded(
     child: TextFormField(
       focusNode: focusNode,
@@ -122,11 +126,10 @@ class BloodPressureFormState extends FormStateBase<({int? sys, int? dia, int? pu
                 || int.tryParse(value) == null)) {
           return AppLocalizations.of(context)!.errNaN;
         } else if (settings.validateInputs
-            && (int.tryParse(value ?? '') ?? -1) <= 30) {
-          return AppLocalizations.of(context)!.errLt30;
+            && (int.tryParse(value ?? '') ?? -1) <= lowerLimit) {
+          return AppLocalizations.of(context)!.errUnrealistic;
         } else if (settings.validateInputs
-            && (int.tryParse(value ?? '') ?? 0) >= 400) {
-          // https://pubmed.ncbi.nlm.nih.gov/7741618/
+            && (int.tryParse(value ?? '') ?? 0) >= upperLimit) {
           return AppLocalizations.of(context)!.errUnrealistic;
         }
         return validator?.call(value);
@@ -148,12 +151,16 @@ class BloodPressureFormState extends FormStateBase<({int? sys, int? dia, int? pu
           focusNode: _sysFocusNode,
           controller: _sysController,
           labelText: AppLocalizations.of(context)!.sysLong,
+          lowerLimit: Pressure.mmHg(80).inUnit(context.watch<Settings>().preferredPressureUnit),
+          upperLimit: Pressure.mmHg(200).inUnit(context.watch<Settings>().preferredPressureUnit),
         ),
         const SizedBox(width: 8,),
         _buildValueInput(
           labelText: AppLocalizations.of(context)!.diaLong,
           controller: _diaController,
           focusNode: _diaFocusNode,
+          lowerLimit: Pressure.mmHg(50).inUnit(context.watch<Settings>().preferredPressureUnit),
+          upperLimit: Pressure.mmHg(150).inUnit(context.watch<Settings>().preferredPressureUnit),
           validator: (value) {
             if (context.read<Settings>().validateInputs
               && (int.tryParse(value ?? '') ?? 0)
@@ -168,6 +175,8 @@ class BloodPressureFormState extends FormStateBase<({int? sys, int? dia, int? pu
           controller: _pulController,
           focusNode: _pulFocusNode,
           labelText: AppLocalizations.of(context)!.pulLong,
+          lowerLimit: 50,
+          upperLimit: 250,
         ),
       ],
     ),
