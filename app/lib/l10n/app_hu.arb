@@ -390,5 +390,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "exportAddTimestamp": "Időbélyeg hozzáadása a fájlhoz",
+  "exportAddTimestampDesc": "Egyedi fájlnév minden exporthoz",
+  "exportCsvHeadlineDesc": "Segítség a típusok megkülönböztetéséhez",
+  "pdfDocumentTitle": "Vérnyomás értékek {start}-tól {end}-ig",
+  "@pdfDocumentTitle": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldFormat": "Mezőformátum",
+  "pulsePressure": "Pulzusnyomás",
+  "addExportformat": "Exportformátum hozzáadása",
+  "edit": "Szerkesztés",
+  "delete": "Törlés",
+  "default_": "Alapértelmezett",
+  "exportPdfHeaderHeight": "Fejléc magasság",
+  "exportPdfCellHeight": "Sor magasság",
+  "exportPdfHeaderFontSize": "Fejléc betűméret",
+  "exportPdfCellFontSize": "Sor betűméret",
+  "average": "Átlag",
+  "maximum": "Maximum",
+  "minimum": "Minimum",
+  "median": "Medián"
 }
