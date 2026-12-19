@@ -43,7 +43,7 @@ dependencies:
   persistent_user_dir_access_android: ^0.0.3
   share_plus: ^13.3.1
   sqflite_common_ffi: ^2.4.3
-  inline_tab_view: ^1.0.2
+  inline_tab_view: ^1.1.0
   xml: ^7.1.0
   health: ^13.3.2
   receive_intent: ^0.2.8
