@@ -5,7 +5,6 @@ import 'package:blood_pressure_app/features/input/forms/date_time_form.dart';
 import 'package:blood_pressure_app/features/input/forms/medicine_intake_form.dart';
 import 'package:blood_pressure_app/features/input/forms/note_form.dart';
 import 'package:blood_pressure_app/features/input/forms/weight_form.dart';
-import 'package:blood_pressure_app/features/old_bluetooth/bluetooth_input.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
@@ -38,7 +37,6 @@ void main() {
       expect(find.byType(WeightForm, skipOffstage: false), findsNothing);
       expect(
           find.byType(MedicineIntakeForm, skipOffstage: false), findsNothing);
-      expect(find.byType(OldBluetoothInput, skipOffstage: false), findsNothing);
       expect(find.byType(BluetoothInput, skipOffstage: false), findsNothing);
 
       settings.allowManualTimeInput = false;
@@ -61,7 +59,6 @@ void main() {
       expect(find.byType(WeightForm, skipOffstage: false), findsOneWidget);
       expect(
           find.byType(MedicineIntakeForm, skipOffstage: false), findsNothing);
-      expect(find.byType(OldBluetoothInput, skipOffstage: false), findsNothing);
       expect(find.byType(BluetoothInput, skipOffstage: false), findsNothing);
 
       settings.weightInput = false;
@@ -83,7 +80,6 @@ void main() {
       expect(find.byType(WeightForm, skipOffstage: false), findsNothing);
       expect(
           find.byType(MedicineIntakeForm, skipOffstage: false), findsOneWidget);
-      expect(find.byType(OldBluetoothInput, skipOffstage: false), findsNothing);
       expect(find.byType(BluetoothInput, skipOffstage: false), findsNothing);
     });
   });

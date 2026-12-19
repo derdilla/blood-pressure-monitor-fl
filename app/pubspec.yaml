@@ -34,7 +34,6 @@ dependencies:
     path: ../settings_annotation
   flutter_bloc: ^9.1.1
   bluetooth_low_energy: ^6.2.1
-  flutter_blue_plus: ^1.36.8 # Can't update further: Starting from 2.0 the license gets weird
   archive: ^4.5.1
   file_picker: ^13.1.0
   app_settings: ^9.1.0

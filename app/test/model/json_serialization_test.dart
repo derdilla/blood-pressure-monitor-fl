@@ -94,7 +94,7 @@ void main() {
         horizontalGraphLines: [HorizontalGraphLine(Colors.blue, 1230)],
         bottomAppBars: true,
         knownBleDev: ['a', 'b'],
-        bleInput: BluetoothInputMode.newBluetoothInputCrossPlatform,
+        bleInput: BluetoothInputMode.enabled,
         weightInput: true,
         weightUnit: WeightUnit.st,
         preferredPressureUnit: PressureUnit.kPa,
