@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
 abstract class SettingsGroup implements ChangeNotifier {
   /// Serialize the object to a restoreable map.
