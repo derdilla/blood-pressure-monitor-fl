@@ -22,7 +22,7 @@ abstract class BluetoothManager<BackendDevice> with TypeLogger {
   ///
   /// Returns null if turning on is not supported on the platform,
   /// or true/false to indicate whether the adapter was turned on.
-  Future<bool?> turnOn();
+  Future<bool?> turnOn() async => false; // FIXME: implement or remove
 
   /// Last known adapter state
   ///

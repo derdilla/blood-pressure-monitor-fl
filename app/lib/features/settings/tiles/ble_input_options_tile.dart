@@ -1,6 +1,6 @@
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/bluetooth_input_mode.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BleInputOptionsTile extends StatelessWidget {
   const BleInputOptionsTile({super.key,

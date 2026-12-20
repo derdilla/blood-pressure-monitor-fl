@@ -15,7 +15,7 @@ import 'package:blood_pressure_app/model/storage/types/string_list_setting.dart'
 import 'package:blood_pressure_app/model/storage/types/theme_mode_setting.dart';
 import 'package:blood_pressure_app/model/storage/types/weight_unit_setting.dart';
 import 'package:blood_pressure_app/model/weight_unit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_annotation/settings_annotation.dart';
 
 part 'settings.store.dart';

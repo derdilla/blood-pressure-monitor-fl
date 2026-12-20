@@ -3,7 +3,7 @@ import 'package:blood_pressure_app/features/measurement_list/measurement_list_en
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// List that renders measurements and medicine intakes.

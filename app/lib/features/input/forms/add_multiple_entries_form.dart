@@ -3,14 +3,13 @@ import 'package:blood_pressure_app/features/bluetooth/bluetooth_input.dart';
 import 'package:blood_pressure_app/features/bluetooth/logic/bluetooth_cubit.dart';
 import 'package:blood_pressure_app/features/input/forms/add_entry_form.dart';
 import 'package:blood_pressure_app/features/input/forms/form_base.dart';
-import 'package:blood_pressure_app/features/old_bluetooth/bluetooth_input.dart';
 import 'package:blood_pressure_app/logging.dart';
 import 'package:blood_pressure_app/model/bluetooth_input_mode.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/storage/storage.dart';
-import 'package:flutter/material.dart';
 import 'package:health_data_store/health_data_store.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// Adds bluetooth functionality to [AddEntryForm] providing an interface to
@@ -29,7 +28,7 @@ class AddMultipleEntriesForm extends FormBase<List<CombinedEntry>> {
 
   /// Function to customize [BluetoothCubit] creation.
   ///
-  /// Works on [BluetoothInputMode.newBluetoothInputCrossPlatform].
+  /// Works on [BluetoothInputMode.enabled].
   @visibleForTesting
   final BluetoothCubit Function()? bluetoothCubit;
 
@@ -177,10 +176,7 @@ class AddMultipleEntriesFormState
           widget.mockBleInput!.call(_onExternalMeasurements),
         (() => switch (context.select((Settings s) => s.bleInput)) {
           BluetoothInputMode.disabled => SizedBox.shrink(),
-          BluetoothInputMode.oldBluetoothInput => OldBluetoothInput(
-            onMeasurement: _onExternalMeasurement,
-          ),
-          BluetoothInputMode.newBluetoothInputCrossPlatform => BluetoothInput(
+          BluetoothInputMode.enabled => BluetoothInput(
             manager: BluetoothManager.create(),
             onMeasurement: _onExternalMeasurement,
             onAllMeasurements: _onExternalMeasurements,

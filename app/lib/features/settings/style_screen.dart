@@ -5,8 +5,8 @@ import 'package:blood_pressure_app/features/settings/tiles/slider_list_tile.dart
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/model/iso_lang_names.dart';
 import 'package:blood_pressure_app/model/storage/settings.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 class StyleScreen extends StatelessWidget {
   const StyleScreen({super.key});

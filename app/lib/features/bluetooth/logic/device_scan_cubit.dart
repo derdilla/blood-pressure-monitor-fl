@@ -47,8 +47,6 @@ class DeviceScanCubit extends Cubit<DeviceScanState> with TypeLogger {
 
   Future<void> _startScanning() async {
     try {
-      // no timeout, the user knows best how long scanning is needed
-      // Not all devices are found using this configuration (https://pub.dev/packages/flutter_blue_plus#scanning-does-not-find-my-device).
       await _manager.discovery.start(_onScanResult);
     } catch (e) {
       _onScanError(e);

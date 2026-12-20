@@ -7,7 +7,7 @@ import 'package:blood_pressure_app/model/storage/types/export_format_setting.dar
 import 'package:blood_pressure_app/model/storage/types/interval_storage_setting.dart';
 import 'package:blood_pressure_app/model/storage/types/time_step.dart';
 import 'package:blood_pressure_app/model/weight_unit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health_data_store/health_data_store.dart';
 
@@ -94,7 +94,7 @@ void main() {
         horizontalGraphLines: [HorizontalGraphLine(Colors.blue, 1230)],
         bottomAppBars: true,
         knownBleDev: ['a', 'b'],
-        bleInput: BluetoothInputMode.newBluetoothInputCrossPlatform,
+        bleInput: BluetoothInputMode.enabled,
         weightInput: true,
         weightUnit: WeightUnit.st,
         preferredPressureUnit: PressureUnit.kPa,

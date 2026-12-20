@@ -4,7 +4,7 @@ import 'package:blood_pressure_app/features/export_import/model/export_preset.da
 import 'package:blood_pressure_app/model/storage/types/export_format_setting.dart';
 import 'package:blood_pressure_app/model/storage/types/export_preset_list_setting.dart';
 import 'package:blood_pressure_app/model/storage/types/string_list_setting.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:settings_annotation/settings_annotation.dart';
 
 part 'export_settings.store.dart';

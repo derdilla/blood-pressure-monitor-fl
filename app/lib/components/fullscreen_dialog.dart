@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Base for fullscreen dialogs that allow value input.
 class FullscreenDialog extends StatelessWidget {

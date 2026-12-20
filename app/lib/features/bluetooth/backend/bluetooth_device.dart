@@ -139,9 +139,8 @@ abstract class BluetoothDevice with TypeLogger {
       logger.finest('connectionStream.listen[_state: $_state]: $state');
 
       // Note: in this abstraction we want the device state to be singular. Unfortunately
-      // not all libraries on all platforms send only a single connection state event. F.e.
-      // flutter_blue_plus can send 3 disconnect events the very first time you try to connect
-      // with a device. These multiple similar events for the same device will break our logic
+      // not all libraries on all platforms send only a single connection state event
+      // These multiple similar events for the same device will break our logic
       // so we need to filter the states.
       switch (state) {
         case BluetoothConnectionState.connected:

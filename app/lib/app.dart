@@ -10,7 +10,6 @@ import 'package:blood_pressure_app/features/settings/features_screen.dart';
 import 'package:blood_pressure_app/features/settings/graph_screen.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
 import 'package:blood_pressure_app/logging.dart';
-import 'package:blood_pressure_app/model/bluetooth_input_mode.dart';
 import 'package:blood_pressure_app/model/med_cache.dart';
 import 'package:blood_pressure_app/model/storage/storage.dart';
 import 'package:blood_pressure_app/screens/add_entry_screen.dart';
@@ -20,11 +19,11 @@ import 'package:blood_pressure_app/screens/loading_screen.dart';
 import 'package:blood_pressure_app/screens/settings_screen.dart';
 import 'package:blood_pressure_app/screens/statistics_screen.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:health/health.dart';
 import 'package:health_data_store/health_data_store.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart';
 import 'package:provider/provider.dart';
@@ -134,13 +133,6 @@ class _AppState extends State<App> with TypeLogger {
       // update logic
       if (_settings!.allowMissingValues && _settings!.validateInputs){
         _settings!.validateInputs = false;
-      }
-
-      if (_settings!.lastVersion <= 55) {
-        // Do this migration once for all users that enabled bluetooth
-        if (_settings!.bleInput == BluetoothInputMode.oldBluetoothInput) {
-          _settings!.bleInput = BluetoothInputMode.newBluetoothInputCrossPlatform;
-        }
       }
 
       _settings!.lastVersion = int.parse((await PackageInfo.fromPlatform()).buildNumber);
