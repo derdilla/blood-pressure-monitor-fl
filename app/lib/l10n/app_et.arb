@@ -435,5 +435,6 @@
   "median": "Mediaan",
   "timeResolvedMetricsDocumentation": "Toimib nagu kell: iga tunni kohta kuvatakse pool tundi varem kuni pool tundi hiljem tehtud mõõtmiste keskmine.\n\nTundidel, mil mõõtmisi pole tehtud, kuvatakse päevane keskmine.",
   "valueDistributionDocumentation": "Näitab, kui tihti väärtust mõõdetakse. Näiteks, kui mõõdad oma pulssi 6 korda:\n\n> 91, 95, 95, 95, 100, 100\n\nNäed 10 tulpa:\n- Keskmine tulp on 3 korda kõrgem kui kõige vasakpoolsem tulp.\n- Kõige parempoolsem tulp on kaks korda kõrgem kui vasakpoolne.\n- Ülejäänud on väga lühikesed, praktiliselt punktid.",
-  "discardData": "Loobu andmetest"
+  "discardData": "Loobu andmetest",
+  "bigMeasurementText": "Suurem tekst mõõdistuste loendis"
 }
