@@ -26,5 +26,6 @@ When contributing, please be mindful of LLM (AI) use:
     - You may use LLMs for testing and out-of-release debugging infrastructure.
     - You may use LLMs for prototyping or investigating how a bluetooth device works.
     - You may use LLMs in refactorings if they are clearly-cut and easy to verify. This will be decided on a case-by-case basis.
+    - You may use LLMs for implementing architecturally contained features that are off the main path. E.g. supporting a new device, adding an unusual export format, implementing a new statistic.
 
 It is your responsibility to make sure generated code works, is _simple_, _ideomatic_, and _bug-free_. AI-slop PRs that seem low-effort or need multiple rounds of review get thrown out.
