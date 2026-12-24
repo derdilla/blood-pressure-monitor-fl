@@ -141,6 +141,44 @@ void main() {
     expect(border?.left.color, isNotNull);
     expect(border?.left.width, greaterThan(0));
   });
+  testWidgets('displays body position and measurement location when expanded',
+      (tester) async {
+    await tester.pumpWidget(materialApp(MeasurementListRow(
+      onRequestEdit: () => fail('should not request edit'),
+      data: mockEntry(
+        time: DateTime(2023),
+        sys: 120,
+        dia: 80,
+        pul: 70,
+        bodyPosition: BodyPosition.standing,
+        measurementLocation: MeasurementLocation.rightUpperArm,
+      ),
+    )));
+    expect(find.text('Body position'), findsNothing);
+    expect(find.text('Standing'), findsNothing);
+    expect(find.text('Measurement location'), findsNothing);
+    expect(find.text('Right upper arm'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.expand_more));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Body position'), findsOneWidget);
+    expect(find.text('Standing'), findsOneWidget);
+    expect(find.text('Measurement location'), findsOneWidget);
+    expect(find.text('Right upper arm'), findsOneWidget);
+  });
+  testWidgets('hides body position and measurement location when null',
+      (tester) async {
+    await tester.pumpWidget(materialApp(MeasurementListRow(
+      onRequestEdit: () => fail('should not request edit'),
+      data: mockEntry(time: DateTime(2023), sys: 120, dia: 80, pul: 70),
+    )));
+    await tester.tap(find.byIcon(Icons.expand_more));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Body position'), findsNothing);
+    expect(find.text('Measurement location'), findsNothing);
+  });
 }
 
 MedicineIntake mockIntake(Medicine medicine, {
