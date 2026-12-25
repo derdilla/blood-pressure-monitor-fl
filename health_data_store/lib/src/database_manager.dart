@@ -36,12 +36,19 @@ class DatabaseManager {
       await dbMngr._db.setVersion(2);
     }
 
-    if (!isReadOnly && await dbMngr._db.getVersion() < 3) {
-      await dbMngr._setUpTables();
-      await dbMngr._db.setVersion(4);
-    } else if (!isReadOnly && await dbMngr._db.getVersion() == 3) {
-      await dbMngr._setupWeightTable(dbMngr._db);
-      await dbMngr._db.setVersion(4);
+    if (!isReadOnly) {
+      final version = await dbMngr._db.getVersion();
+      if (version < 3) {
+        await dbMngr._setUpTables();
+        await dbMngr._db.setVersion(5);
+      } else {
+        if (version == 3)
+          await dbMngr._setupWeightTable(dbMngr._db);
+        if (version < 5) {
+          await dbMngr._setupBpMetadataTables(dbMngr._db);
+          await dbMngr._db.setVersion(5);
+        }
+      }
     }
     // When updating the schema the update steps are maintained for ensured
     // compatability.
@@ -101,12 +108,28 @@ class DatabaseManager {
             'PRIMARY KEY("entryID")'
             ');');
         await _setupWeightTable(txn);
+        await _setupBpMetadataTables(txn);
       });
 
   Future<void> _setupWeightTable(DatabaseExecutor executor) async {
     await executor.execute('CREATE TABLE "Weight" ('
         '"entryID"	    INTEGER NOT NULL,'
         '"weightKg"     REAL NOT NULL,'
+        'FOREIGN KEY("entryID") REFERENCES "Timestamps"("entryID"),'
+        'PRIMARY KEY("entryID")'
+        ');');
+  }
+
+  Future<void> _setupBpMetadataTables(DatabaseExecutor executor) async {
+    await executor.execute('CREATE TABLE "BodyPosition" ('
+        '"entryID"  INTEGER NOT NULL,'
+        '"position" TEXT NOT NULL,'
+        'FOREIGN KEY("entryID") REFERENCES "Timestamps"("entryID"),'
+        'PRIMARY KEY("entryID")'
+        ');');
+    await executor.execute('CREATE TABLE "MeasurementLocation" ('
+        '"entryID"  INTEGER NOT NULL,'
+        '"location" TEXT NOT NULL,'
         'FOREIGN KEY("entryID") REFERENCES "Timestamps"("entryID"),'
         'PRIMARY KEY("entryID")'
         ');');
@@ -132,7 +155,9 @@ class DatabaseManager {
           'AND entryID NOT IN (SELECT entryID FROM Diastolic) '
           'AND entryID NOT IN (SELECT entryID FROM Pulse) '
           'AND entryID NOT IN (SELECT entryID FROM Weight) '
-          'AND entryID NOT IN (SELECT entryID FROM Notes);',
+          'AND entryID NOT IN (SELECT entryID FROM Notes) '
+          'AND entryID NOT IN (SELECT entryID FROM BodyPosition) '
+          'AND entryID NOT IN (SELECT entryID FROM MeasurementLocation);',
         );
       });
 
