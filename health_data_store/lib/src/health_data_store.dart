@@ -41,7 +41,7 @@ class HealthDataStore {
       [bool isReadOnly = false]) async {
     // TODO: loading readOnly dbs
     assert(db.isOpen);
-    final mngr = await DatabaseManager.load(db);
+    final mngr = await DatabaseManager.load(db, isReadOnly);
     if (!isReadOnly) {
       unawaited(mngr.performCleanup());
     }

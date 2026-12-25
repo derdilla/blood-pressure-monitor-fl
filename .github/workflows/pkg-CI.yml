@@ -64,8 +64,9 @@ jobs:
     - name: Generate code
       run: dart run build_runner build
       working-directory: ./health_data_store
-    - name: Run tests
-      run: dart test --no-deps
+    - run: dart test
+      working-directory: ./health_data_store
+    - run: dart analyze
       working-directory: ./health_data_store
   test-settings_annotation:
     runs-on: ubuntu-slim

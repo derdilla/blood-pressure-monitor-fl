@@ -213,7 +213,7 @@ void main() {
     final db = await mockDBManager();
     addTearDown(db.close);
 
-    for (int i = 1; i <= 7; i += 1) {
+    for (int i = 1; i <= 9; i += 1) {
       await db.db.insert('Timestamps', {
         'entryID': i,
         'timestampUnixS': i,
@@ -237,11 +237,88 @@ void main() {
       'entryID': 5,
     });
     await db.db.insert('Weight', {'entryID': 6, 'weightKg': 1.0});
+    await db.db.insert('BodyPosition', {'entryID': 7, 'position': 'sitting'});
+    await db.db.insert(
+        'MeasurementLocation', {'entryID': 8, 'location': 'leftUpperArm'});
 
-    expect(await db.db.query('Timestamps'), hasLength(7));
+    expect(await db.db.query('Timestamps'), hasLength(9));
     await db.performCleanup();
-    expect(await db.db.query('Timestamps'), hasLength(6));
+    expect(await db.db.query('Timestamps'), hasLength(8));
     // only one isn't used
+  });
+  test('creates BodyPosition and MeasurementLocation tables at v5', () async {
+    final db = await mockDBManager();
+    addTearDown(db.close);
+    expect(await db.db.getVersion(), 5);
+
+    await db.db.insert('BodyPosition', {
+      'entryID': 1,
+      'position': 'standing',
+    });
+    await db.db.insert('MeasurementLocation', {
+      'entryID': 1,
+      'location': 'rightWrist',
+    });
+    final posRows = await db.db.query('BodyPosition');
+    final locRows = await db.db.query('MeasurementLocation');
+    expect(posRows, hasLength(1));
+    expect(posRows.first['position'], 'standing');
+    expect(locRows, hasLength(1));
+    expect(locRows.first['location'], 'rightWrist');
+  });
+  test('upgrades v4 database to v5 preserving existing data', () async {
+    final rawDb = await openDatabase(inMemoryDatabasePath);
+    await rawDb.setVersion(4);
+    await rawDb.execute('CREATE TABLE "Medicine" ('
+        '"medID" INTEGER NOT NULL UNIQUE, "designation" TEXT NOT NULL, '
+        '"defaultDose" REAL, "color" INTEGER, "removed" BOOLEAN, PRIMARY KEY("medID"));');
+    await rawDb.execute('CREATE TABLE "Timestamps" ('
+        '"entryID" INTEGER NOT NULL UNIQUE, "timestampUnixS" INTEGER NOT NULL, '
+        'PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Intake" ('
+        '"entryID" INTEGER NOT NULL, "medID" INTEGER NOT NULL, "dosis" REAL NOT NULL, '
+        'PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Systolic" ("entryID" INTEGER NOT NULL, "sys" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Diastolic" ("entryID" INTEGER NOT NULL, "dia" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Pulse" ("entryID" INTEGER NOT NULL, "pul" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Notes" ("entryID" INTEGER NOT NULL, "note" TEXT, "color" INTEGER, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Weight" ("entryID" INTEGER NOT NULL, "weightKg" REAL NOT NULL, PRIMARY KEY("entryID"));');
+    await rawDb.insert('Timestamps', {'entryID': 1, 'timestampUnixS': 100});
+    await rawDb.insert('Systolic', {'entryID': 1, 'sys': 16.0});
+
+    final manager = await DatabaseManager.load(rawDb);
+    addTearDown(manager.close);
+    expect(await manager.db.getVersion(), 5);
+    expect(await manager.db.query('Systolic'), hasLength(1));
+    expect(await manager.db.query('BodyPosition'), isEmpty);
+    expect(await manager.db.query('MeasurementLocation'), isEmpty);
+  });
+  test('upgrades v3 database to v5 adding Weight and metadata tables', () async {
+    final rawDb = await openDatabase(inMemoryDatabasePath);
+    await rawDb.setVersion(3);
+    await rawDb.execute('CREATE TABLE "Medicine" ('
+        '"medID" INTEGER NOT NULL UNIQUE, "designation" TEXT NOT NULL, '
+        '"defaultDose" REAL, "color" INTEGER, "removed" BOOLEAN, PRIMARY KEY("medID"));');
+    await rawDb.execute('CREATE TABLE "Timestamps" ('
+        '"entryID" INTEGER NOT NULL UNIQUE, "timestampUnixS" INTEGER NOT NULL, '
+        'PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Intake" ('
+        '"entryID" INTEGER NOT NULL, "medID" INTEGER NOT NULL, "dosis" REAL NOT NULL, '
+        'PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Systolic" ("entryID" INTEGER NOT NULL, "sys" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Diastolic" ("entryID" INTEGER NOT NULL, "dia" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Pulse" ("entryID" INTEGER NOT NULL, "pul" REAL, PRIMARY KEY("entryID"));');
+    await rawDb.execute('CREATE TABLE "Notes" ("entryID" INTEGER NOT NULL, "note" TEXT, "color" INTEGER, PRIMARY KEY("entryID"));');
+    await rawDb.insert('Timestamps', {'entryID': 1, 'timestampUnixS': 200});
+    await rawDb.insert('Systolic', {'entryID': 1, 'sys': 15.0});
+
+    final manager = await DatabaseManager.load(rawDb);
+    addTearDown(manager.close);
+    expect(await manager.db.getVersion(), 5);
+    expect(await manager.db.query('Systolic'), hasLength(1));
+    expect(await manager.db.query('Weight'), isEmpty);
+    expect(await manager.db.query('BodyPosition'), isEmpty);
+    expect(await manager.db.query('MeasurementLocation'), isEmpty);
   });
 }
 
