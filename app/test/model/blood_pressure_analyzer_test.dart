@@ -124,9 +124,13 @@ BloodPressureRecord mockRecord({
   int? sys,
   int? dia,
   int? pul,
+  BodyPosition? bodyPosition,
+  MeasurementLocation? measurementLocation,
 }) => BloodPressureRecord(
   time: time ?? DateTime.now(),
   sys: sys == null ? null : Pressure.mmHg(sys),
   dia: dia == null ? null : Pressure.mmHg(dia),
   pul: pul,
+  bodyPosition: bodyPosition,
+  measurementLocation: measurementLocation,
 );

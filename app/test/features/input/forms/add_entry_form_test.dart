@@ -529,6 +529,49 @@ void main() {
     expect(find.text('11'), findsOneWidget);
     expect(key.currentState!.save()!.sys!.kPa, 11);
   });
+
+  testWidgets('saves and prefills body position and measurement location',
+      (tester) async {
+    final key = GlobalKey<AddEntryFormState>();
+    final localizations = await AppLocalizations.delegate.load(const Locale('en'));
+    final time = DateTime.now();
+    await tester.pumpWidget(appBase(AddEntryForm(
+      key: key,
+      initialValue: CombinedEntry(
+        time: time,
+        record: mockRecord(
+          time: time,
+          sys: 118,
+          dia: 76,
+          pul: 64,
+          bodyPosition: BodyPosition.reclining,
+          measurementLocation: MeasurementLocation.leftWrist,
+        ),
+      ),
+    )));
+    await tester.pumpAndSettle();
+
+    expect(find.text(localizations.bodyPositionReclining), findsOneWidget);
+    expect(find.text(localizations.measurementLocationLeftWrist), findsOneWidget);
+
+    final saved = key.currentState!.save();
+    expect(saved?.record?.bodyPosition, BodyPosition.reclining);
+    expect(saved?.record?.measurementLocation, MeasurementLocation.leftWrist);
+
+    // BLE reading without position/location preserves selected values.
+    key.currentState!.onExternalMeasurement(mockRecord(
+      time: time,
+      sys: 122,
+      dia: 79,
+      pul: 68,
+    ));
+    await tester.pumpAndSettle();
+
+    final afterBle = key.currentState!.save();
+    expect(afterBle?.record?.sys?.mmHg, 122);
+    expect(afterBle?.record?.bodyPosition, BodyPosition.reclining);
+    expect(afterBle?.record?.measurementLocation, MeasurementLocation.leftWrist);
+  });
 }
 
 Finder _focusedTextField() {

@@ -174,6 +174,8 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
         sys: recordFormValue.sys == null ? null : unit.wrap(recordFormValue.sys!),
         dia: recordFormValue.dia == null ? null : unit.wrap(recordFormValue.dia!),
         pul: recordFormValue.pul,
+        bodyPosition: recordFormValue.bodyPosition,
+        measurementLocation: recordFormValue.measurementLocation,
       );
     }
     final weightFormValue = _weightForm.currentState?.save();
@@ -233,6 +235,8 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
           sys: value.record?.sys?.inUnit(settings.preferredPressureUnit).round(),
           dia: value.record?.dia?.inUnit(settings.preferredPressureUnit).round(),
           pul: value.record?.pul,
+          bodyPosition: value.record?.bodyPosition,
+          measurementLocation: value.record?.measurementLocation,
         ));
       }
       if (value.weight != null) {
@@ -303,6 +307,8 @@ class AddEntryFormState extends FormStateBase<CombinedEntry, AddEntryForm>
                 sys: widget.initialValue?.record?.sys?.inUnit(settings.preferredPressureUnit).round(),
                 dia: widget.initialValue?.record?.dia?.inUnit(settings.preferredPressureUnit).round(),
                 pul: widget.initialValue?.record?.pul,
+                bodyPosition: widget.initialValue?.record?.bodyPosition,
+                measurementLocation: widget.initialValue?.record?.measurementLocation,
               ),
             )),
             if (!context.select<MedCache, bool>((c) => c.isEmpty))
