@@ -2,7 +2,7 @@
 
 This repository has become quite large, so contributions are greatly appreciated and can come in many forms.
 
-*Please note that when contributing you agree that your work is under the same license as the project.*
+*Please note that when contributing you agree that your work is under the same license as the project. You agree to follow our code of conduct.*
 
 ## Opening bugs and proposing features
 
@@ -38,7 +38,6 @@ To compile the app via `make build-all`, you need to [configure a signing key](h
 If you can fix issues or implement features from the issues page feel free to make a PR on GitHub with your changes. While not a strict requirement, it is recommended to talk about it in an issue first.
 
 - If you have any questions on the codebase, just open a discussion
-- For [all the right reasons](https://en.wikipedia.org/wiki/Large_language_model#Societal_concerns) we don't accept AI (LLM) generated contributions
 
 ### Platform-support
 
