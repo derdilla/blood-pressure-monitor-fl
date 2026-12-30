@@ -56,6 +56,12 @@ class CombinedEntry {
   /// Pulse value of the measurement in bpm.
   int? get pul => record?.pul;
 
+  /// Body position when the measurement was taken.
+  BodyPosition? get bodyPosition => record?.bodyPosition;
+
+  /// Body location where the measurement was taken.
+  MeasurementLocation? get measurementLocation => record?.measurementLocation;
+
   /// ARGB color in number format.
   ///
   /// Can also be obtained through the `Colors.toARGB32()` method in `dart:ui`.
@@ -63,7 +69,8 @@ class CombinedEntry {
   int? get color => note?.color;
 
   @override
-    String toString() => 'CombinedEntry($time, $sys, $dia, $pul, '
+  String toString() => 'CombinedEntry($time, $sys, $dia, $pul, '
+      '$bodyPosition, $measurementLocation, '
       '${note?.note}, $color, ${intake?.medicine}, ${intake?.dosis}, '
       '${weight?.weight})';
 

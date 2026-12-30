@@ -3,6 +3,8 @@ import 'package:blood_pressure_app/components/nullable_text.dart';
 import 'package:blood_pressure_app/components/pressure_text.dart';
 import 'package:blood_pressure_app/data_util/entry_context.dart';
 import 'package:blood_pressure_app/l10n/app_localizations.dart';
+import 'package:blood_pressure_app/model/blood_pressure/body_position_extension.dart';
+import 'package:blood_pressure_app/model/blood_pressure/measurement_location_extension.dart';
 import 'package:blood_pressure_app/model/blood_pressure/pressure_unit.dart';
 import 'package:blood_pressure_app/model/combined_entry.dart';
 import 'package:blood_pressure_app/model/storage/storage.dart';
@@ -73,6 +75,16 @@ class MeasurementListRow extends StatelessWidget {
             ],
           ),
         ),
+        if (data.bodyPosition != null)
+          ListTile(
+            title: Text(localizations.bodyPosition),
+            subtitle: Text(data.bodyPosition!.localize(localizations)),
+          ),
+        if (data.measurementLocation != null)
+          ListTile(
+            title: Text(localizations.measurementLocation),
+            subtitle: Text(data.measurementLocation!.localize(localizations)),
+          ),
         if (data.note?.note?.isNotEmpty ?? false)
           ListTile(
             title: Text(localizations.note),

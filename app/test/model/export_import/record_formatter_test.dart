@@ -135,6 +135,8 @@ CombinedEntry mockEntryPos([
   int? pul,
   String? note,
   Color? pin,
+  BodyPosition? bodyPosition,
+  MeasurementLocation? measurementLocation,
 ]) => mockEntry(
   time: time,
   sys: sys,
@@ -142,6 +144,8 @@ CombinedEntry mockEntryPos([
   pul: pul,
   note: note,
   pin: pin,
+  bodyPosition: bodyPosition,
+  measurementLocation: measurementLocation,
 );
 
 CombinedEntry mockEntry({
@@ -152,6 +156,8 @@ CombinedEntry mockEntry({
   String? note,
   Color? pin,
   (Medicine, double)? intake,
+  BodyPosition? bodyPosition,
+  MeasurementLocation? measurementLocation,
 }) {
   time ??= DateTime.now();
   return CombinedEntry(
@@ -161,6 +167,8 @@ CombinedEntry mockEntry({
       sys: sys == null ? null : Pressure.mmHg(sys),
       dia: dia == null ? null : Pressure.mmHg(dia),
       pul: pul,
+      bodyPosition: bodyPosition,
+      measurementLocation: measurementLocation,
     ),
     note: Note(
       time: time,
