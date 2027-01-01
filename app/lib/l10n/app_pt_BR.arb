@@ -421,5 +421,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Configurações",
+  "measurementLocation": "Contagem de medições"
 }

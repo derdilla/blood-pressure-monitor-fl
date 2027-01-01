@@ -403,5 +403,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "அமைப்புகள்",
+  "measurementLocation": "அளவீட்டு எண்ணிக்கை"
 }

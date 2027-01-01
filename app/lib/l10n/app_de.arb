@@ -435,5 +435,7 @@
   "median": "Median",
   "valueDistributionDocumentation": "Zeigt wie oft ein Wert gemessen wurde. Zum Beispiel, wenn Sie ihren Puls 6-mal messen:\n\n> 91, 95, 95, 95, 100, 100\n\nSie werden 10 Balken sehen:\n- Der Balken in der Mitte wird 3-mal so hoch wie der Balken am linken Rand sein.\n- Der Balken am rechten Rand wird 2-mal so hoch wie der Linke sein.\n- Der Rest wird sehr kurz sein; effektiv Punkte.",
   "timeResolvedMetricsDocumentation": "Arbeitet wie eine Uhr: Zu jeder Stunde wird der Durchschnitt der Werte eine halbe Stunde vorher bis eine halbe Stunde später angezeigt.\n\nZu Stunden ohne Messungen wird der Tagesdurchschnitt angezeigt.",
-  "discardData": "Daten verwerfen"
+  "discardData": "Daten verwerfen",
+  "bodyPositionSitting": "Einstellungen",
+  "measurementLocation": "Anzahl Messungen"
 }

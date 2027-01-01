@@ -423,5 +423,7 @@
       }
     }
   },
-  "exportAddTimestamp": "Aggiungi data e ora al nome del file"
+  "exportAddTimestamp": "Aggiungi data e ora al nome del file",
+  "bodyPositionSitting": "Impostazioni",
+  "measurementLocation": "Numero di misurazioni"
 }

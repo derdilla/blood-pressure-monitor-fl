@@ -238,5 +238,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Innstillinger",
+  "measurementLocation": "Målingsantall"
 }
