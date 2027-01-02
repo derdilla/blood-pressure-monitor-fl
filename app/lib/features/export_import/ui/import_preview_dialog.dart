@@ -18,13 +18,13 @@ class ImportPreviewDialog extends StatefulWidget {
   /// Create a preview of how the app would import csv with options.
   const ImportPreviewDialog({super.key,
     required this.bottomAppBar,
-    required this.initialActor, 
+    required this.initialActor,
     required this.columnsManager,
   });
 
   /// Whether to move the app bar to the bottom of the screen.
   final bool bottomAppBar;
-  
+
   /// The columns available for selection.
   final ExportColumnsManager columnsManager;
 
@@ -108,6 +108,7 @@ class _ImportPreviewDialogState extends State<ImportPreviewDialog> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   DropdownButton<ExportColumn?>(
+                    itemHeight: null,
                     items: [
                       DropdownMenuItem<ExportColumn?>(
                         child: Text(
@@ -121,9 +122,10 @@ class _ImportPreviewDialogState extends State<ImportPreviewDialog> {
                         DropdownMenuItem<ExportColumn?>(
                           value: parser,
                           child: Padding(
-                            padding: const EdgeInsets.only(top: 8),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(parser.csvTitle),
                                 if (parser.formatPattern != null)
