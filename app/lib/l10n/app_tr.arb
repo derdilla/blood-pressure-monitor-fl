@@ -431,5 +431,7 @@
     }
   },
   "median": "Ortalama",
-  "exportImportDocumentationTooltip": "Dışa aktarma/içe aktarma nasıl kullanılır"
+  "exportImportDocumentationTooltip": "Dışa aktarma/içe aktarma nasıl kullanılır",
+  "bodyPositionSitting": "Ayarlar",
+  "measurementLocation": "Ölçüm sayısı"
 }

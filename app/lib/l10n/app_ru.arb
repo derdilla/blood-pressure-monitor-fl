@@ -422,5 +422,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Настройки",
+  "measurementLocation": "Количество измерений"
 }

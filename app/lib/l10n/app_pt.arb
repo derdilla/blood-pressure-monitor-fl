@@ -422,5 +422,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Configurações",
+  "measurementLocation": "Quantidade de medições"
 }

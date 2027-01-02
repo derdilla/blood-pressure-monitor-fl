@@ -422,5 +422,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Nastavení",
+  "measurementLocation": "Počet měření"
 }

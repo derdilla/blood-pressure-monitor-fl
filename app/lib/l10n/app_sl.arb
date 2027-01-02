@@ -401,5 +401,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Nastavitve",
+  "measurementLocation": "Število meritev"
 }

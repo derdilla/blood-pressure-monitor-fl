@@ -414,5 +414,7 @@
     }
   },
   "bluetoothImportModeDisabled": "Désactivé",
-  "bluetoothImportModeAll": "Ajouter une mesure"
+  "bluetoothImportModeAll": "Ajouter une mesure",
+  "bodyPositionSitting": "Paramètres",
+  "measurementLocation": "Compteur de mesures"
 }

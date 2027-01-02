@@ -429,5 +429,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bodyPositionSitting": "Ajustes",
+  "measurementLocation": "Cuenta de medidas"
 }
